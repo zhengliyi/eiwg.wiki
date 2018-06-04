@@ -46,27 +46,26 @@ OpenAMではOAuth 2.0の管理画面に従えば、OPの設定はほぼ自動で
 
 OpenID ConnectはOAuth 2.0上で動くため、まずOAuth 2.0プロバイダとして設定する必要がある。
 
-ブラウザ経由でOpenAMへ管理者ユーザーでログインすると、管理コンソール上にRealmsという画面が表示される（図C 5）。レルムは設定と管理対象のユーザーをまとめて管理するための OpenAM上の仕組みで、初期時はTop Level Realmが用意されている。
+ブラウザ経由でOpenAMへ管理者ユーザーでログインすると、管理コンソール上にRealmsという画面が表示される。レルムは設定と管理対象のユーザーをまとめて管理するための OpenAM上の仕組みで、初期時はTop Level Realmが用意されている。
 
-![OpenAM01](./images/OpenAM01.png)
-<center><img src="OpenAM01.png" width="50%"></center>
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM01.png" width="50%">
 
 Top Level Realmのアイコンを選択すると、Realm Overviewと呼ばれるレルム操作画面が表示される。
 
-![OpenAM02](./images/OpenAM02.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM02.png" width="50%">
 
 ここの「Configure OAuth Provider」のアイコンを選択すると「Configure OAuth Provider」の子画面が表示される。
 
-![OpenAM03](./images/OpenAM03.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM03.png" width="50%">
 
 ここの「Configure OpenID Connect」のアイコンを選択し「Configure OpenID Connect」の画面を表示させる。
 
-![OpenAM04](./images/OpenAM04.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM04.png" width="50%">
 
 ここでは、デフォルト値のままで右上の [作成] を押してよい。ここで設定が成功すれば、成功を伝えるメッセージが表示される。
 
-![OpenAM05](./images/OpenAM05.png)
- 
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM05.png" width="50%">
+
 設定に成功すれば、OAuth 2.0の認可サーバーとしてだけでなくOpenID ConnectのOPとしても動作しており https://sso1.example.com:8443/openam/oauth2/.well-known/openid-configuration へアクセスすることで、以下のようにOPの設定情報がJSON形式で得られる。
 
 ```
@@ -112,7 +111,7 @@ Top Level Realmのアイコンを選択すると、Realm Overviewと呼ばれる
 
 また、OP の設定を変更したい場合は、再度Realm Overviewの画面まで戻って左側のメニュー内のServicesを選択すれば、設定済みのOAuth 2.0プロバイダが表示され、そこから設定画面へ移動できる。
 
-![OpenAM06](./images/OpenAM06.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM06.png" width="50%">
 
 ### Relaying Partyの登録
 
@@ -120,33 +119,33 @@ Top Level Realmのアイコンを選択すると、Realm Overviewと呼ばれる
 
 OPは RPからの認証リクエストに含まれるスコープ、レスポンスタイプ、クライアントID、リダイレクトURI などを検証する。そのため、予めRPについてこれらの情報を登録しておく必要がある。
 
-RPはOAuth 2.0のクライアントとして登録する。管理者でOpenAMにログインし、先程OP を作成したレルムを選択する（図C 11）。ここではTop Level Realmを選択している。
+RPはOAuth 2.0のクライアントとして登録する。管理者でOpenAMにログインし、先程OP を作成したレルムを選択する。ここではTop Level Realmを選択している。
 
-![OpenAM07](./images/OpenAM07.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM07.png" width="50%">
 
 レルムを選択するとRealm Overview画面が表示されるので、左メニューのServicesを選択する。
 
 その後、[エージェント] タブ → [OAuth2.0 クライアント] タブの順に選択する。ここでエージェントのリストの [新規] ボタンを押して OAuth2.0 クライアントの作成画面に移動する。
 
-![OpenAM08](./images/OpenAM08.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM08.png" width="50%">
 
 作成する際にはクライアントの ID とパスワードの入力が必要である。これらはトークンエンドポイントでクライアントを認証する場合に用いられる。入力が完了したら右上の [作成] ボタンを押す。
 
-![OpenAM09](./images/OpenAM09.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM09.png" width="50%">
 
 作成が成功すると、エージェントのリストに今作成したエージェントが追加されているので、それを選択する。
 
-![OpenAM10](./images/OpenAM10.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM10.png" width="50%">
  
-選択後、クライアントの設定画面（図C 15）で必要な設定を行なう。
+選択後、クライアントの設定画面で必要な設定を行なう。
  
-![OpenAM11](./images/OpenAM11.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM11.png" width="50%">
 
 登録したOAuth 2.0クライアントをOpenID Connectに対応させるためにいくつかの設定を行なう必要がある。最低限設定が必要な項目は、スコープ、リダイレクトURI、レスポンスタイプの3つである。
 
-OpenID Connectの場合、リクエスト時のスコープに “openid” が必ず指定される。RPのデフォルト設定ではスコープが未設定となっている。そのため、最低限スコープに “openid” を追加する必要がある。その他に必要なスコープ（profile など）があれば適宜追加する。スコープを登録するには新しい値に登録したいスコープを入力し [追加] ボタンを押す（図C 15）。追加を押すと、[現在の値] リストに入力値が追加される。これを登録する必要があるスコープの分だけ繰り返す。
+OpenID Connectの場合、リクエスト時のスコープに “openid” が必ず指定される。RPのデフォルト設定ではスコープが未設定となっている。そのため、最低限スコープに “openid” を追加する必要がある。その他に必要なスコープ（profile など）があれば適宜追加する。スコープを登録するには新しい値に登録したいスコープを入力し [追加] ボタンを押す。追加を押すと、[現在の値] リストに入力値が追加される。これを登録する必要があるスコープの分だけ繰り返す。
 
-![OpenAM12](./images/OpenAM12.png)
+<img src="https://github.com/zhengliyi/eiwg/blob/master/images/OpenAM12.png" width="50%">
 
 また、リダイレクトURIも初期設定では未設定となっているので設定が必要である。
 
