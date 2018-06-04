@@ -49,6 +49,7 @@ OpenID ConnectはOAuth 2.0上で動くため、まずOAuth 2.0プロバイダと
 ブラウザ経由でOpenAMへ管理者ユーザーでログインすると、管理コンソール上にRealmsという画面が表示される（図C 5）。レルムは設定と管理対象のユーザーをまとめて管理するための OpenAM上の仕組みで、初期時はTop Level Realmが用意されている。
 
 ![OpenAM01](./images/OpenAM01.png)
+<center><img src="OpenAM01.png" width="50%"></center>
 
 Top Level Realmのアイコンを選択すると、Realm Overviewと呼ばれるレルム操作画面が表示される。
 
